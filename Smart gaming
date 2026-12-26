@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10152b;
+ color:white;
+ text-align:center;
+}
+header{
+ background:#202d50;
+ padding:22px;
+ font-size:27px;
+ font-weight:bold;
+ color:#55edb0;
+}
+.container{padding:20px}
+.card{
+ background:#202d50;
+ padding:22px;
+ border-radius:18px;
+ margin:15px 0;
+}
+button{
+ background:#16c784;
+ color:#10152b;
+ border:0;
+ padding:14px 25px;
+ border-radius:10px;
+ font-size:17px;
+ font-weight:bold;
+ margin:8px;
+}
+.points{font-size:30px;color:#55edb0}
+#target{
+ width:110px;height:110px;
+ border-radius:50%;
+ background:#ffcb45;
+ font-size:30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:20px auto;
+ color:#222;
+}
+select{
+ padding:10px;
+ border-radius:8px;
+ font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<header>🎮 SMART GAMING</header>
+
+<div class="container">
+
+<h2 id="welcome">आपका स्वागत है!</h2>
+
+<select onchange="changeLang(this.value)">
+<option value="hi">हिंदी</option>
+<option value="en">English</option>
+</select>
+
+<div class="card">
+<h3 id="balanceTitle">⭐ आपके गेम पॉइंट्स</h3>
+<div class="points" id="points">0</div>
+</div>
+
+<div class="card">
+<h2 id="gameTitle">🎯 Tap Challenge</h2>
+<p id="instruction">30 सेकंड में ज्यादा से ज्यादा टैप करें!</p>
+<h2 id="timer">30</h2>
+<div id="target" onclick="tap()">👆</div>
+<h3 id="score">Score: 0</h3>
+<button onclick="startGame()" id="start">गेम शुरू करें</button>
+</div>
+
+<div class="card">
+<h3 id="about">🏆 खेलें और पॉइंट्स कमाएँ</h3>
+<p id="description">अच्छा स्कोर बनाएं और अपना रिकॉर्ड देखें।</p>
+</div>
+
+</div>
+
+<script>
+let points=0;
+let score=0;
+let time=30;
+let playing=false;
+let timer;
+
+function startGame(){
+ if(playing)return;
+ score=0;
+ time=30;
+ playing=true;
+ document.getElementById("score").innerText="Score: 0";
+ document.getElementById("timer").innerText=time;
+
+ timer=setInterval(()=>{
+ time--;
+ document.getElementById("timer").innerText=time;
+ if(time<=0){
+ clearInterval(timer);
+ playing=false;
+ points+=score;
+ document.getElementById("points").innerText=points;
+ document.getElementById("start").innerText=
+ document.documentElement.lang==="hi"?"फिर खेलें":"Play Again";
+ alert("Game Over! Score: "+score);
+ }
+ },1000);
+}
+
+function tap(){
+ if(!playing)return;
+ score++;
+ document.getElementById("score").innerText="Score: "+score;
+}
+
+function changeLang(lang){
+ document.documentElement.lang=lang;
+ if(lang==="en"){
+ document.getElementById("welcome").innerText="Welcome!";
+ document.getElementById("balanceTitle").innerText="⭐ Your Game Points";
+ document.getElementById("gameTitle").innerText="🎯 Tap Challenge";
+ document.getElementById("instruction").innerText="Tap as many times as possible in 30 seconds!";
+ document.getElementById("start").innerText="Start Game";
+ document.getElementById("about").innerText="🏆 Play and Earn Points";
+ document.getElementById("description").innerText="Make a high score and beat your record.";
+ }else{
+ document.getElementById("welcome").innerText="आपका स्वागत है!";
+ document.getElementById("balanceTitle").innerText="⭐ आपके गेम पॉइंट्स";
+ document.getElementById("gameTitle").innerText="🎯 Tap Challenge";
+ document.getElementById("instruction").innerText="30 सेकंड में ज्यादा से ज्यादा टैप करें!";
+ document.getElementById("start").innerText="गेम शुरू करें";
+ document.getElementById("about").innerText="🏆 खेलें और पॉइंट्स कमाएँ";
+ document.getElementById("description").innerText="अच्छा स्कोर बनाएं और अपना रिकॉर्ड देखें।";
+ }
+}
+</script>
+
+</body>
+</html>
